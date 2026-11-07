@@ -31,6 +31,8 @@ Outros comandos:
 
 ## Roteiro da demonstração (≈ 10 min)
 
+> **Antes de começar:** recarregue a página (F5). O "agora" da simulação fica fixo na hora em que a página abriu; se ela ficou aberta desde o dia anterior, as datas estarão atrasadas.
+
 1. **Entrada:** escolha **Dono / gestor**. Mostre os indicadores (rebanho, prenhez, GMD, leite, sensores online), a evolução de 12 meses e os alertas abertos.
 2. No topo, troque o perfil para **Veterinário**. Mostre a lista **"Para ver hoje"**, com os casos mais graves primeiro e o que fazer em cada um.
 3. Clique em **Configurar minha lista** e desligue **Vacina**. A lista se ajusta na hora, e a escolha fica salva.

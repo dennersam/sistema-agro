@@ -47,13 +47,18 @@ export function lerPreferencias(): Preferencias {
   }
 }
 
-/** Salva parte das preferências. Falhas do navegador são ignoradas. */
-export function salvarPreferencias(parcial: Partial<Preferencias>): Preferencias {
-  const novas = { ...lerPreferencias(), ...parcial }
+/** Grava as preferências completas. Falhas do navegador são ignoradas. */
+export function gravarPreferencias(p: Preferencias): void {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(novas))
+    localStorage.setItem(CHAVE, JSON.stringify(p))
   } catch {
     // navegador sem armazenamento: a preferência vale só até recarregar
   }
+}
+
+/** Salva parte das preferências, mesclando com o que está gravado. */
+export function salvarPreferencias(parcial: Partial<Preferencias>): Preferencias {
+  const novas = { ...lerPreferencias(), ...parcial }
+  gravarPreferencias(novas)
   return novas
 }
