@@ -4,10 +4,12 @@ import { Layout } from './ui/Layout'
 import { Entrada } from './paginas/Entrada'
 import { NaoEncontrado } from './paginas/NaoEncontrado'
 import { EmConstrucao } from './paginas/EmConstrucao'
+import { InicioDono } from './paginas/InicioDono'
+import { InicioVeterinario } from './paginas/InicioVeterinario'
 
 function Inicio() {
   const { preferencias } = usePreferencias()
-  return <EmConstrucao titulo={preferencias.perfil === 'veterinario' ? 'Para ver hoje' : 'Visão da fazenda'} />
+  return preferencias.perfil === 'veterinario' ? <InicioVeterinario /> : <InicioDono />
 }
 
 export function Rotas() {
