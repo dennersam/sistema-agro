@@ -260,6 +260,14 @@ export async function getEventos(animalId: string): Promise<EventoVida[]> {
   return [...extras, ...doBase].sort((x, y) => y.data.getTime() - x.data.getTime())
 }
 
+/** Eventos de um tipo nos últimos `dias` dias, do mais recente para o mais antigo. */
+export async function getEventosPorTipo(tipo: EventoVida['tipo'], dias: number): Promise<EventoVida[]> {
+  const limite = b().fazenda.agora.getTime() - dias * DIA
+  return eventosAtuais()
+    .filter((e) => e.tipo === tipo && e.data.getTime() >= limite)
+    .sort((x, y) => y.data.getTime() - x.data.getTime())
+}
+
 export interface FiltroAlertas {
   tipo?: TipoAlerta
   status?: StatusAlerta
