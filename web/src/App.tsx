@@ -6,6 +6,8 @@ import { NaoEncontrado } from './paginas/NaoEncontrado'
 import { EmConstrucao } from './paginas/EmConstrucao'
 import { InicioDono } from './paginas/InicioDono'
 import { InicioVeterinario } from './paginas/InicioVeterinario'
+import { Animais } from './paginas/Animais'
+import { FichaAnimal } from './paginas/FichaAnimal'
 
 function Inicio() {
   const { preferencias } = usePreferencias()
@@ -18,8 +20,8 @@ export function Rotas() {
       <Route path="/" element={<Entrada />} />
       <Route element={<Layout />}>
         <Route path="/inicio" element={<Inicio />} />
-        <Route path="/animais" element={<EmConstrucao titulo="Animais" />} />
-        <Route path="/animais/:id" element={<EmConstrucao titulo="Ficha do animal" />} />
+        <Route path="/animais" element={<Animais />} />
+        <Route path="/animais/:id" element={<FichaAnimal />} />
         <Route path="/alertas" element={<EmConstrucao titulo="Alertas" />} />
         <Route path="/reproducao" element={<EmConstrucao titulo="Reprodução" />} />
         <Route path="/sanidade" element={<EmConstrucao titulo="Sanidade" />} />

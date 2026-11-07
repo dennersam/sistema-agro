@@ -29,6 +29,7 @@ import { gerarLeituras } from '../mock/gerar-leituras'
 import { calcularAlertas } from '../domain/regras-alerta'
 import { NOME_CURTO_CATEGORIA, RECOMENDACAO_TAREFA } from '../domain/rotulos'
 import { sessaoStore } from '../estado/sessao-store'
+import { criarAleatorio, sementeDe } from '../mock/aleatorio'
 
 export const SEMENTE = 20261110
 const DIAS_LEITURAS = 10
@@ -235,6 +236,22 @@ export async function getLeituras(animalId: string, dias: number): Promise<Leitu
   const l = b().leituras.get(animalId) ?? []
   const limite = b().fazenda.agora.getTime() - dias * DIA
   return l.filter((x) => x.data.getTime() > limite)
+}
+
+/** Produção diária de leite (L) dos últimos `dias` dias — simulada a partir da média atual da vaca. */
+export async function getProducaoLeite(animalId: string, dias: number): Promise<{ data: Date; litros: number }[]> {
+  const a = animaisAtuais().find((x) => x.id === animalId)
+  if (!a?.producaoLeiteLDia) return []
+  const r = criarAleatorio(sementeDe(animalId, SEMENTE + 1))
+  const agora = b().fazenda.agora
+  const temFebre = b().alertas.some((x) => x.animalId === animalId && x.tipo === 'febre')
+  return Array.from({ length: dias }, (_, i) => {
+    const diasAtras = dias - 1 - i
+    const data = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - diasAtras)
+    const normal = (a.producaoLeiteLDia! / (temFebre ? 0.72 : 1)) * r.real(0.94, 1.06)
+    const litros = temFebre && diasAtras === 0 ? a.producaoLeiteLDia! : normal
+    return { data, litros: Math.round(litros * 10) / 10 }
+  })
 }
 
 export async function getEventos(animalId: string): Promise<EventoVida[]> {
