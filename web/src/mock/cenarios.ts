@@ -18,13 +18,13 @@ export interface Cenario {
 export const CENARIOS: Cenario[] = [
   { brinco: '4521', tipo: 'febre', inicioHorasAtras: 6, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 1 },
   { brinco: '2873', tipo: 'febre', inicioHorasAtras: 14, alvo: 'matriz_corte', aptidao: 'corte', intensidade: 0.4 },
-  { brinco: '3307', tipo: 'cio', inicioHorasAtras: 5, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 1 },
-  { brinco: '3954', tipo: 'cio', inicioHorasAtras: 3, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 1 },
+  { brinco: '3307', tipo: 'cio', inicioHorasAtras: 7, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 1 },
+  { brinco: '3954', tipo: 'cio', inicioHorasAtras: 6, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 1 },
   { brinco: '5120', tipo: 'cio', inicioHorasAtras: 9, alvo: 'novilha', aptidao: 'leite', intensidade: 1 },
   { brinco: '6648', tipo: 'cio', inicioHorasAtras: 7, alvo: 'matriz_corte', aptidao: 'corte', intensidade: 1 },
   { brinco: '7782', tipo: 'parto_iminente', inicioHorasAtras: -10, alvo: 'novilha', aptidao: 'leite', intensidade: 1 },
   { brinco: '2219', tipo: 'parto_iminente', inicioHorasAtras: -20, alvo: 'vaca_seca', aptidao: 'leite', intensidade: 1 },
   { brinco: '1874', tipo: 'queda_ruminacao', inicioHorasAtras: 30, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 1 },
-  { brinco: '6031', tipo: 'queda_ruminacao', inicioHorasAtras: 22, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 0.6 },
+  { brinco: '6031', tipo: 'queda_ruminacao', inicioHorasAtras: 26, alvo: 'vaca_lactacao', aptidao: 'leite', intensidade: 0.7 },
   { brinco: '1190', tipo: 'claudicacao', inicioHorasAtras: 60, alvo: 'boi', aptidao: 'corte', intensidade: 1 },
 ]
