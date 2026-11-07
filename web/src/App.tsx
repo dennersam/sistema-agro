@@ -7,6 +7,7 @@ import { EmConstrucao } from './paginas/EmConstrucao'
 import { InicioDono } from './paginas/InicioDono'
 import { InicioVeterinario } from './paginas/InicioVeterinario'
 import { Animais } from './paginas/Animais'
+import { Alertas } from './paginas/Alertas'
 import { FichaAnimal } from './paginas/FichaAnimal'
 
 function Inicio() {
@@ -22,7 +23,7 @@ export function Rotas() {
         <Route path="/inicio" element={<Inicio />} />
         <Route path="/animais" element={<Animais />} />
         <Route path="/animais/:id" element={<FichaAnimal />} />
-        <Route path="/alertas" element={<EmConstrucao titulo="Alertas" />} />
+        <Route path="/alertas" element={<Alertas />} />
         <Route path="/reproducao" element={<EmConstrucao titulo="Reprodução" />} />
         <Route path="/sanidade" element={<EmConstrucao titulo="Sanidade" />} />
         <Route path="/mapa" element={<EmConstrucao titulo="Mapa da fazenda" />} />
