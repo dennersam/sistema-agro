@@ -67,7 +67,7 @@ export function InicioVeterinario() {
             const Icone = ICONE_TIPO[tipo]
             return (
               <span key={tipo} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${ICONE_FUNDO[TOM_TIPO[tipo]]}`}>
-                <Icone size={14} aria-hidden /> {n} {ROTULO_TIPO_ITEM[tipo].toLowerCase()}
+                <Icone size={14} aria-hidden /> {ROTULO_TIPO_ITEM[tipo]} · {n}
               </span>
             )
           })}

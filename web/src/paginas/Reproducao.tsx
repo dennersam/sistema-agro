@@ -84,7 +84,7 @@ export function Reproducao() {
             <EstadoVazio titulo="Nenhum diagnóstico pendente" />
           ) : (
             <ul className="divide-y divide-[var(--cor-borda)] text-sm">
-              {r.diagnosticosPendentes.map((t) => (
+              {r.diagnosticosPendentes.slice(0, 10).map((t) => (
                 <li key={t.id} className="flex items-center justify-between gap-2 py-2">
                   <div>
                     <NomeAnimal animal={animal(t.animalId)} />
@@ -96,6 +96,9 @@ export function Reproducao() {
                 </li>
               ))}
             </ul>
+          )}
+          {r.diagnosticosPendentes.length > 10 && (
+            <p className="mt-2 text-xs text-suave">e mais {r.diagnosticosPendentes.length - 10} diagnósticos nos próximos dias</p>
           )}
         </section>
       </div>

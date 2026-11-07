@@ -140,3 +140,26 @@ describe('coerência das tarefas', () => {
     for (const t of pendentes) expect(vacinadas.has(t.animalId)).toBe(false)
   })
 })
+
+describe('lista do dia enxuta', () => {
+  it('no máximo 6 diagnósticos de prenhez vencendo hoje', () => {
+    const hoje = fazenda.tarefas.filter(
+      (t) => t.tipo === 'diagnostico_prenhez' && t.vencimento.toDateString() === AGORA.toDateString(),
+    )
+    expect(hoje.length).toBeGreaterThan(0)
+    expect(hoje.length).toBeLessThanOrEqual(6)
+  })
+})
+
+describe('realismo reprodutivo', () => {
+  it('vacas com cio de cenário pariram há pelo menos 45 dias', () => {
+    const porBrinco = new Map(fazenda.animais.map((a) => [a.brinco, a]))
+    for (const c of CENARIOS.filter((x) => x.tipo === 'cio')) {
+      const a = porBrinco.get(c.brinco)!
+      const partos = fazenda.eventos.filter((e) => e.animalId === a.id && e.tipo === 'parto')
+      for (const p of partos) {
+        expect((AGORA.getTime() - p.data.getTime()) / (24 * HORA), c.brinco).toBeGreaterThanOrEqual(45)
+      }
+    }
+  })
+})

@@ -23,16 +23,16 @@ const GESTACAO_DIAS = 283
 // ---------------------------------------------------------------- estrutura física
 
 const PIQUETES: Piquete[] = [
-  { id: 'pq-maternidade', nome: 'Maternidade', areaHa: 8, gatewayId: 'gw-sede', x: 22, y: 30 },
-  { id: 'pq-bezerreiro', nome: 'Bezerreiro', areaHa: 3, gatewayId: 'gw-sede', x: 12, y: 18 },
-  { id: 'pq-lactacao-a', nome: 'Lactação A', areaHa: 22, gatewayId: 'gw-sede', x: 34, y: 14 },
-  { id: 'pq-lactacao-b', nome: 'Lactação B', areaHa: 24, gatewayId: 'gw-sede', x: 48, y: 22 },
-  { id: 'pq-secas', nome: 'Vacas secas', areaHa: 18, gatewayId: 'gw-sede', x: 30, y: 46 },
-  { id: 'pq-recria-1', nome: 'Recria 1', areaHa: 60, gatewayId: 'gw-norte', x: 66, y: 12 },
-  { id: 'pq-norte', nome: 'Pasto Norte', areaHa: 140, gatewayId: 'gw-norte', x: 84, y: 22 },
-  { id: 'pq-sul', nome: 'Pasto Sul', areaHa: 180, gatewayId: 'gw-sul', x: 72, y: 72 },
-  { id: 'pq-recria-2', nome: 'Recria 2', areaHa: 70, gatewayId: 'gw-sul', x: 46, y: 78 },
-  { id: 'pq-confinamento', nome: 'Confinamento', areaHa: 6, gatewayId: 'gw-confinamento', x: 16, y: 70 },
+  { id: 'pq-maternidade', nome: 'Maternidade', areaHa: 8, gatewayId: 'gw-sede', x: 14, y: 30 },
+  { id: 'pq-bezerreiro', nome: 'Bezerreiro', areaHa: 3, gatewayId: 'gw-sede', x: 14, y: 12 },
+  { id: 'pq-lactacao-a', nome: 'Lactação A', areaHa: 22, gatewayId: 'gw-sede', x: 38, y: 12 },
+  { id: 'pq-lactacao-b', nome: 'Lactação B', areaHa: 24, gatewayId: 'gw-sede', x: 38, y: 30 },
+  { id: 'pq-secas', nome: 'Vacas secas', areaHa: 18, gatewayId: 'gw-sede', x: 14, y: 48 },
+  { id: 'pq-recria-1', nome: 'Recria 1', areaHa: 60, gatewayId: 'gw-norte', x: 63, y: 12 },
+  { id: 'pq-norte', nome: 'Pasto Norte', areaHa: 140, gatewayId: 'gw-norte', x: 86, y: 26 },
+  { id: 'pq-sul', nome: 'Pasto Sul', areaHa: 180, gatewayId: 'gw-sul', x: 80, y: 72 },
+  { id: 'pq-recria-2', nome: 'Recria 2', areaHa: 70, gatewayId: 'gw-sul', x: 54, y: 80 },
+  { id: 'pq-confinamento', nome: 'Confinamento', areaHa: 6, gatewayId: 'gw-confinamento', x: 20, y: 76 },
 ]
 
 interface DefLote extends Lote {
@@ -146,6 +146,7 @@ export function gerarFazenda(semente: number, agora: Date): Fazenda {
   const sensores: Sensor[] = []
   let seqEvento = 0
   let seqTarefa = 0
+  let diagnosticosHoje = 0
   const evento = (animalId: string, tipo: EventoVida['tipo'], data: Date, descricao: string, detalhes?: Record<string, string>) => {
     if (data.getTime() > t0) return
     eventos.push({ id: `ev-${++seqEvento}`, animalId, tipo, data, descricao, detalhes })
@@ -236,7 +237,11 @@ export function gerarFazenda(semente: number, agora: Date): Fazenda {
       estado = idade < 15 ? 'vazia' : sorteio < 0.45 ? 'vazia' : sorteio < 0.65 ? 'inseminada' : 'prenhe'
     }
 
-    if (cen?.tipo === 'cio') estado = 'vazia'
+    if (cen?.tipo === 'cio') {
+      estado = 'vazia'
+      // o primeiro cio após o parto vem por volta de 45 dias
+      if (delDias !== undefined && delDias < 50) delDias = r.inteiro(55, 95)
+    }
     if (cen?.tipo === 'parto_iminente') estado = 'prenhe'
     a.estadoReprodutivo = estado
 
@@ -271,7 +276,10 @@ export function gerarFazenda(semente: number, agora: Date): Fazenda {
         evento(a.id, 'diagnostico_prenhez', new Date(a.dataInseminacao.getTime() + 32 * DIA), 'Diagnóstico de prenhez: positivo (ultrassom)')
       }
       if (estado === 'inseminada' && diasDesde >= 30) {
-        tarefa(a.id, 'diagnostico_prenhez', new Date(t0 + r.inteiro(0, 3) * HORA), 'Diagnóstico de prenhez (30+ dias da inseminação)')
+        // no máximo 5 para hoje; as demais ficam para os próximos dias (agenda realista)
+        const hoje = diagnosticosHoje++ < 5
+        const venc = hoje ? new Date(t0 + r.inteiro(0, 3) * HORA) : new Date(t0 + r.inteiro(1, 5) * DIA)
+        tarefa(a.id, 'diagnostico_prenhez', venc, 'Diagnóstico de prenhez (30+ dias da inseminação)')
       } else if (estado === 'inseminada') {
         tarefa(a.id, 'diagnostico_prenhez', new Date(a.dataInseminacao.getTime() + 30 * DIA), 'Diagnóstico de prenhez (30 dias da inseminação)')
       }

@@ -54,24 +54,25 @@ export function Mapa() {
               )
             })}
             {piquetes.map((p) => {
-              const lado = Math.max(9, Math.min(20, Math.sqrt(p.areaHa) * 1.5))
+              const largura = 21
+              const altura = 10
               const semSinal = offline(p.gatewayId)
               return (
                 <g key={p.id} className="cursor-pointer" onClick={() => navegar(`/animais?piquete=${p.id}`)}>
                   <rect
-                    x={p.x - lado / 2}
-                    y={p.y - lado / 2.6}
-                    width={lado}
-                    height={lado / 1.3}
+                    x={p.x - largura / 2}
+                    y={p.y - altura / 2}
+                    width={largura}
+                    height={altura}
                     rx={1.5}
                     fill="var(--cor-superficie)"
                     stroke={semSinal ? 'var(--cor-grave)' : 'var(--cor-primaria)'}
                     strokeWidth={0.4}
                   />
-                  <text x={p.x} y={p.y - 0.5} textAnchor="middle" fontSize={2.4} fontWeight={600} fill="var(--cor-texto)">
+                  <text x={p.x} y={p.y - 0.5} textAnchor="middle" fontSize={2.2} fontWeight={600} fill="var(--cor-texto)">
                     {p.nome}
                   </text>
-                  <text x={p.x} y={p.y + 3} textAnchor="middle" fontSize={2.1} fill="var(--cor-texto-suave)">
+                  <text x={p.x} y={p.y + 2.8} textAnchor="middle" fontSize={1.8} fill="var(--cor-texto-suave)">
                     {formatarNumero(porPiquete.get(p.id) ?? 0)} animais · {p.areaHa} ha
                   </text>
                 </g>
@@ -81,7 +82,7 @@ export function Mapa() {
               const p = piquetes.find((x) => x.id === g.piqueteId)!
               return (
                 <g key={g.id}>
-                  <circle cx={p.x + 6} cy={p.y - 6} r={1.6} fill={offline(g.id) ? 'var(--cor-grave)' : 'var(--cor-ok)'} stroke="var(--cor-superficie)" strokeWidth={0.4} />
+                  <circle cx={p.x + 10.5} cy={p.y - 5} r={1.6} fill={offline(g.id) ? 'var(--cor-grave)' : 'var(--cor-ok)'} stroke="var(--cor-superficie)" strokeWidth={0.4} />
                   <title>{g.nome}</title>
                 </g>
               )

@@ -95,39 +95,42 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.cartao {
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: 12px;
-  box-shadow: var(--sombra);
-}
-
-.botao {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 14px;
-  font-weight: 500;
-  border: 1px solid var(--cor-borda);
-  background: var(--cor-superficie);
-  color: var(--cor-texto);
-  cursor: pointer;
-}
-.botao:hover { background: var(--cor-superficie-2); }
-.botao-primario {
-  background: var(--cor-primaria);
-  border-color: var(--cor-primaria);
-  color: var(--cor-primaria-texto);
-}
-.botao-primario:hover { filter: brightness(1.08); background: var(--cor-primaria); }
-
-.campo {
-  border: 1px solid var(--cor-borda);
-  background: var(--cor-superficie);
-  color: var(--cor-texto);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 14px;
+/* Componentes ficam numa camada para que os utilitários do Tailwind (ex.: md:hidden) prevaleçam. */
+@layer components {
+  .cartao {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+  }
+  
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    cursor: pointer;
+  }
+  .botao:hover { background: var(--cor-superficie-2); }
+  .botao-primario {
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria-texto);
+  }
+  .botao-primario:hover { filter: brightness(1.08); background: var(--cor-primaria); }
+  
+  .campo {
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
 }
