@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { PreferenciasProvider, usePreferencias } from './estado/PreferenciasContext'
 import { Layout } from './ui/Layout'
 import { Entrada } from './paginas/Entrada'
@@ -41,9 +41,9 @@ export function Rotas() {
 export default function App() {
   return (
     <PreferenciasProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Rotas />
-      </BrowserRouter>
+      </HashRouter>
     </PreferenciasProvider>
   )
 }
